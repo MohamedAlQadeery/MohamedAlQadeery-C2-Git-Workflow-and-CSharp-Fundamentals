@@ -12,6 +12,7 @@ if (isValid)
 {
     // ========== CALCULATIONS ==========
     var netSales = grossMonthlySalesRevenue - returnedProductsValue;
+    var targetAchievementPercentage = netSales / monthlySalesTarget * 100;
     // ========== REPORT ==========
     Console.WriteLine($"Employee Name: {employeeName}");
     Console.WriteLine($"Net Sales: {netSales}");
