@@ -59,7 +59,11 @@ if (isValid)
     decimal originalCommission = netSales * commissionRate / 100;
 
 
-    decimal returnRatePercentage = returnedProductsValue / grossMonthlySalesRevenue * 100;
+    decimal returnRatePercentage = 0m;
+    if (grossMonthlySalesRevenue > 0)
+    {
+        returnRatePercentage = returnedProductsValue / grossMonthlySalesRevenue * 100;
+    }
     decimal commissionDeduction = 0m;
     if (returnRatePercentage > 10)
     {
