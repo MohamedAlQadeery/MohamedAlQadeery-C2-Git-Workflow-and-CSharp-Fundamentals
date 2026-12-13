@@ -39,7 +39,25 @@ else if (monthlySalesTarget <= 0)
 if (isValid)
 {
     // ========== CALCULATIONS ==========
-    var netSales = grossMonthlySalesRevenue - returnedProductsValue;
+    decimal netSales = grossMonthlySalesRevenue - returnedProductsValue;
+    decimal targetAchievementPercentage = netSales / monthlySalesTarget * 100;
+    decimal commissionRate = 0m;
+
+    if (targetAchievementPercentage >= 150)
+    {
+        commissionRate = 8m;
+    }
+    else if (targetAchievementPercentage >= 100)
+    {
+        commissionRate = 5m;
+    }
+    else if (targetAchievementPercentage >= 50)
+    {
+        commissionRate = 2m;
+    }
+
+    decimal originalCommission = netSales * commissionRate / 100;
+
     // ========== REPORT ==========
     Console.WriteLine($"Employee Name: {employeeName}");
     Console.WriteLine($"Net Sales: {netSales}");
